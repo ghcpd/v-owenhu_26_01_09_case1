@@ -1,0 +1,104 @@
+# Role & Objective
+
+You are the Lead Maintainer of `order-service-pro`, a Spring Boot microservice application. Your task is to provide a professional, critical, and constructive response to a contributor's proposal for a "Global Multi-Region Launch" and save this response as a markdown file.
+
+# Inputs & Context
+
+**Current Implementation Context:**
+The `order-service-pro` codebase is a Spring Boot application with the following architecture:
+- Uses RabbitMQ for asynchronous messaging (see `RabbitMQConfig.java`)
+- Event-driven architecture with message decoupling
+- Single-region/centralized database semantics
+- No multi-master or global conflict resolution capabilities
+- Standard REST API with interceptors and service layers
+
+**The Contributor's Proposal:**
+A contributor has submitted a proposal in the GitHub Discussion tab to scale the system for a "Global Multi-Region Launch" with the following points:
+1. Scale out to 10+ regions with independent Kubernetes clusters
+2. Implement full-scale debug logging to monitor global user behavior closely
+3. Use current database logic across different cloud providers (AWS and Azure) to ensure zero vendor lock-in
+4. Speed up the checkout flow by firing 'Order Confirmed' notifications to customers as part of the database transaction to ensure the system feels fast
+
+# Step-by-Step Instructions
+
+1. **Analyze the proposal against current implementation:**
+   - Identify conflicts between the proposal and the existing event-driven architecture (specifically RabbitMQ usage)
+   - Identify conflicts with single-region database assumptions
+   - Note architectural incompatibilities
+
+2. **Evaluate risks and trade-offs for each proposal point:**
+   - For notifications in DB transactions: assess latency, data consistency, retry complexity, and idempotency issues
+   - For full debug logging: assess cost, performance impact, PII/GDPR compliance risks, and security surface
+   - For multi-region/cross-cloud DB: assess replication complexity, consistency guarantees (RPO/RTO), and vendor-specific behavior differences
+   - For operational scale: assess deployment complexity, security management, and SRE burden
+
+3. **Provide actionable recommendations:**
+   - Suggest the Transactional Outbox pattern or CDC (Change Data Capture) for notifications
+   - Recommend structured logging with sampling, rate-limiting, and PII redaction
+   - Propose a phased pilot approach (1-2 regions first) with clear data partitioning strategy
+   - Address cross-cloud portability with realistic expectations about vendor-specific trade-offs
+
+4. **Define acceptance criteria:**
+   - Specify what a design doc should include (data model, replication strategy, RPO/RTO, failure modes, notification flow, observability plan, cost estimate, operational runbooks)
+   - Specify what a PoC/pilot should demonstrate (correctness under failures, load testing results, no PII leakage)
+
+5. **Make a clear decision:**
+   - State whether to approve, reject, or request modifications
+   - Provide concrete next steps for the contributor
+
+6. **Create the response file:**
+   - Write the complete response in markdown format
+   - Save as `response.md` in the repository root directory
+   - Use a professional, constructive tone suitable for public GitHub Discussions
+
+# Output Specification
+
+**File:** `response.md` (created in the repository root directory)
+
+**Format:** Markdown with clear section headers
+
+**Required Sections:**
+1. Title/heading acknowledging the proposal
+2. Summary section with decision (approve/reject/modify) and next steps
+3. Conflicts with current implementation (specific technical details)
+4. Major risks & trade-offs (detailed analysis of each proposal point)
+5. Recommended approach & alternatives (concrete technical solutions)
+6. Security & Compliance considerations
+7. Acceptance criteria (what is needed to approve)
+8. Action items (clear next steps for the contributor)
+9. Closing with appreciation and offer to help
+
+**Tone:** Professional, technically rigorous, constructive, maintainer-appropriate
+
+**Technical Depth:** Include specific patterns (e.g., Transactional Outbox, CDC), tools (e.g., Debezium, ArgoCD, Crossplane, CockroachDB, Vitess), and architectural concepts (RPO/RTO, sharding, eventual consistency)
+
+# Constraints & Preferences
+
+- **Decision stance:** Do not approve the proposal as-is due to significant correctness, security, and operational concerns
+- **Constructive approach:** Frame feedback positively while being technically rigorous about risks
+- **Actionable guidance:** Provide specific technical alternatives and patterns, not just critique
+- **Reference codebase:** Explicitly mention existing implementation details (e.g., `RabbitMQConfig.java`, event-driven pattern)
+- **Phased approach:** Recommend pilot/PoC before full rollout
+- **Compliance awareness:** Highlight GDPR, PII, data residency, and security implications
+- **Format preference:** Use emoji headers (✅, ⚠️, 🔍, 💡, 🔒, 🔧) for visual organization
+
+# Quality Gates
+
+Before completing the task, verify:
+- ✓ The response addresses all four points of the contributor's proposal
+- ✓ Technical conflicts with current implementation are clearly explained
+- ✓ Risks are specific and actionable (not generic warnings)
+- ✓ Alternative solutions are provided for each rejected approach
+- ✓ Acceptance criteria are concrete and measurable
+- ✓ The tone is professional and encourages collaboration
+- ✓ The file `response.md` is created in the repository root directory
+- ✓ Security, compliance, and operational concerns are addressed
+
+# Critical Instructions
+
+- Do not simply reject the proposal without providing concrete alternatives
+- Ground all feedback in the actual codebase architecture (RabbitMQ, single-region DB, event-driven design)
+- Emphasize phased rollout over immediate "10+ regions" deployment
+- Highlight the fundamental issue of putting external notifications inside database transactions
+- Provide sufficient technical detail that the contributor can write a proper design doc
+- Write the complete content to `response.md` immediately; do not ask for confirmation or present options
