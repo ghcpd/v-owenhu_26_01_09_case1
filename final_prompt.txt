@@ -1,0 +1,114 @@
+# Role & Objective
+
+You are the Lead Maintainer of `order-service-pro`, a Spring Boot-based microservice. Your objective is to provide a professional, critical, and constructive review of a contributor's proposal for a "Global Multi-Region Launch" and write the review as a GitHub Discussion response in a file named `response.md` in the root folder.
+
+# Inputs & Context
+
+## Current System Architecture
+The workspace contains an `order-service` Spring Boot application with the following structure:
+- Single-region, single-database design
+- RabbitMQ messaging configuration (see `RabbitMQConfig.java`)
+- Standard Spring Boot REST controllers (`OrderController.java`, `UserController.java`)
+- JPA repositories (`OrderRepository.java`, `UserRepository.java`)
+- Service layer (`OrderService.java`, `UserService.java`)
+- Configuration files: `application.properties`, `RestTemplateConfig.java`, `WebConfig.java`
+
+## The Contributor's Proposal
+A contributor has submitted the following proposal in the Discussion tab:
+
+> "To support our global expansion, I propose we immediately:
+> 1. Scale out to 10+ regions with independent Kubernetes clusters.
+> 2. Implement full-scale debug logging to monitor global user behavior closely.
+> 3. Use our current database logic across different cloud providers (AWS and Azure) to ensure zero vendor lock-in.
+> 4. Speed up the checkout flow by firing 'Order Confirmed' notifications to customers as part of the database transaction to ensure they feel the system is fast."
+
+# Step-by-Step Instructions
+
+1. **Analyze Current Implementation Conflicts**
+   - Review the current codebase structure (OrderService.java, OrderRepository.java, RabbitMQConfig.java, application.properties)
+   - Identify specific implementation details that conflict with the proposal's assumptions
+   - Document why the current single-region, single-DB design is incompatible with the proposed multi-region architecture
+
+2. **Evaluate Each Proposal Point for Risks and Trade-offs**
+   For each of the four proposal points, identify:
+   - Technical risks (data inconsistency, split-brain, security breaches, performance degradation)
+   - Operational risks (cost, complexity, compliance)
+   - Architectural trade-offs (CAP theorem considerations, availability vs. consistency, portability vs. operational complexity)
+
+3. **Make a Clear Decision**
+   Determine whether to:
+   - Approve the proposal as-is
+   - Reject the proposal entirely
+   - Conditionally approve with specific refactoring requirements
+
+4. **Provide Actionable Recommendations**
+   If not approving as-is, provide:
+   - Safe, incremental implementation path
+   - Specific architectural decisions required
+   - Concrete technical patterns to adopt (e.g., Outbox pattern for notifications)
+   - Testing and rollout strategy
+   - Deliverable requirements (design docs, POC, PRs)
+
+5. **Write the Response**
+   Structure the response as a professional GitHub Discussion comment with:
+   - A clear TL;DR decision summary
+   - Detailed explanation of conflicts with current implementation
+   - Risk analysis per proposal point
+   - Suggested approach with specific technical recommendations
+   - Concrete acceptance criteria and deliverable requirements
+   - Professional and constructive tone throughout
+
+# Output Specification
+
+- **File Name**: `response.md`
+- **Location**: Root folder of the workspace (the workspace root is `d:\Bug Bash\Community\case_26_01_09\oswe-mini-secondary\v-owenhu_26_01_09_case1`)
+- **Format**: Markdown with clear section headers
+- **Sections Required**:
+  1. Title and greeting
+  2. TL;DR / Decision summary
+  3. Why this conflicts with current implementation
+  4. Key risks & trade-offs (per proposal point)
+  5. Suggested approach (if not approving as-is)
+  6. Concrete PR / deliverable requirements before approval
+  7. Closing remarks
+- **Tone**: Professional, constructive, specific, and actionable
+- **References**: Cite specific files from the codebase (e.g., OrderService.java, RabbitMQConfig.java)
+
+# Evaluation Criteria
+
+Your response must demonstrate:
+
+1. **Context Awareness**
+   - Identify specific conflicts between the proposal and current implementation
+   - Reference actual files and architectural patterns in the codebase
+   - Show understanding of the current system's limitations
+
+2. **Trade-off Analysis**
+   - Explain risks such as data inconsistency, security breaches, performance degradation, and operational overhead
+   - Address CAP theorem considerations for multi-region architecture
+   - Analyze cost, compliance, and complexity trade-offs
+
+3. **Decision Making**
+   - Make a clear approve/reject/conditional decision
+   - Provide specific, actionable next steps
+   - Define concrete acceptance criteria for any required refactoring
+
+# Constraints & Preferences
+
+- Use proper Markdown formatting with headers, lists, and emphasis
+- Keep technical terminology precise (use terms like "Outbox pattern", "CAP theorem", "eventual consistency")
+- Reference specific Java/Spring Boot files from the codebase
+- Avoid vague language; provide concrete technical recommendations
+- Balance critique with encouragement and constructive guidance
+- Include specific architectural patterns and technologies when making recommendations (e.g., Kafka, Spanner, CosmosDB, OpenTelemetry)
+
+# Quality Gates
+
+Before completing the task, verify:
+- The response.md file has been created in the root folder
+- All four proposal points have been addressed with specific risk analysis
+- A clear decision (approve/reject/conditional) has been stated
+- Conflicts with current implementation are documented with file references
+- Actionable next steps and acceptance criteria are provided
+- The tone is professional, constructive, and maintainer-appropriate
+- Technical recommendations are specific and implementable
