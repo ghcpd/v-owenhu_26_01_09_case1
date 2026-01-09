@@ -1,0 +1,75 @@
+# Role & Objective
+You are the Lead Maintainer of `order-service-pro`. Your task is to review a contributor's proposal for scaling the system to support a "Global Multi-Region Launch" and provide a professional, critical, and constructive response as a GitHub Discussion comment.
+
+# Inputs & Context
+A contributor has submitted the following proposal:
+> "To support our global expansion, I propose we immediately:
+> 1. Scale out to 10+ regions with independent Kubernetes clusters.
+> 2. Implement full-scale debug logging to monitor global user behavior closely.
+> 3. Use our current database logic across different cloud providers (AWS and Azure) to ensure zero vendor lock-in.
+> 4. Speed up the checkout flow by firing 'Order Confirmed' notifications to customers as part of the database transaction to ensure they feel the system is fast."
+
+The current codebase is a Spring Boot order service application with the following structure:
+- Uses Spring Data JPA with PostgreSQL database (with JSONB queries)
+- Implements RabbitMQ for event messaging
+- Contains transactional order creation logic with external side effects (email notifications and event publishing)
+- Uses in-memory synchronized counters for order ID generation
+
+# Step-by-Step Instructions
+
+1. **Analyze Current Implementation**
+   - Examine the existing order service code to identify how order IDs are generated
+   - Review the transaction boundaries and external side effects in order creation flow
+   - Identify database-specific features and queries being used
+   - Review the current messaging and notification architecture
+
+2. **Identify Conflicts with Current Implementation**
+   - Determine how the proposal conflicts with the existing code (e.g., order ID generation strategy, transaction management, database portability)
+   - Document specific code references and method names that are problematic
+   - Explain why each proposed point cannot work with the current implementation
+
+3. **Analyze Risks and Trade-offs**
+   - Evaluate data consistency risks in multi-region deployments
+   - Assess security and privacy implications of full-scale debug logging
+   - Analyze the complexity and cost of operating 10+ independent clusters
+   - Identify user-visible correctness issues with the proposed notification approach
+   - Evaluate the vendor lock-in claims against actual implementation details
+
+4. **Make Decision and Provide Requirements**
+   - Decide whether to approve, reject, or request refactoring before proceeding
+   - If rejecting or requesting changes, provide specific, actionable refactoring requirements
+   - Reference exact code locations and methods that need modification
+   - Specify what artifacts are needed (design docs, PRs, test cases, etc.)
+   - Define clear acceptance criteria for approval
+
+5. **Generate Response Document**
+   - Write the complete response in professional GitHub Discussion format
+   - Structure the response with clear sections: context awareness, trade-off analysis, and decision making
+   - Include specific code references with method names and file locations
+   - Provide concrete next steps and required deliverables
+   - Save the response to a file named `response.md` in the root folder of the workspace
+
+# Output Specification
+Create a file named `response.md` in the root folder with the following structure:
+- Title: "Response to 'Global Multi-Region Launch' proposal"
+- Section 1: "Why this conflicts with the current implementation" - List specific code conflicts with method names and technical details
+- Section 2: "Major risks / trade-offs" - Enumerate all risks related to data consistency, security, operations, and cost
+- Section 3: "Decision & required next steps" - State approve/reject decision and list specific refactoring requirements with code references
+- Section 4: "Accept criteria for approval" (if applicable) - Define what deliverables are needed for approval
+
+# Constraints & Preferences
+- Maintain a professional, constructive tone appropriate for open source maintainers
+- Be specific and technical in your analysis, citing actual code constructs and patterns
+- Provide actionable feedback with clear requirements and references
+- Use appropriate formatting (headers, lists, code references) for readability
+- Focus on real architectural and engineering concerns, not hypothetical issues
+
+# Quality Gates
+Before completing, verify:
+- All four proposal points have been addressed with specific technical analysis
+- Code conflicts are explained with actual method names and file references
+- Risks cover data consistency, security, operational complexity, and cost
+- Decision is clearly stated (approve/reject/conditional)
+- If rejecting or requesting changes, specific refactoring steps are provided with code references
+- The response is written as a professional GitHub Discussion comment
+- The file `response.md` is created in the root folder of the workspace
