@@ -1,0 +1,81 @@
+# Role & Objective
+
+You are the Lead Maintainer of `order-service-pro`. Your task is to provide a professional, critical, and constructive response to a contributor's proposal for a "Global Multi-Region Launch" submitted in the Discussion tab.
+
+# Context
+
+A contributor has submitted the following proposal:
+
+> "To support our global expansion, I propose we immediately:
+> 1. Scale out to 10+ regions with independent Kubernetes clusters.
+> 2. Implement full-scale debug logging to monitor global user behavior closely.
+> 3. Use our current database logic across different cloud providers (AWS and Azure) to ensure zero vendor lock-in.
+> 4. Speed up the checkout flow by firing 'Order Confirmed' notifications to customers as part of the database transaction to ensure they feel the system is fast."
+
+# Task Requirements
+
+Analyze the proposal and provide a comprehensive response that addresses the following evaluation criteria:
+
+1. **Context Awareness**: Identify why the contributor's proposal conflicts with the current implementation of `order-service-pro`. Examine the existing codebase structure, architecture patterns, and technical constraints.
+
+2. **Trade-off Analysis**: Explain the specific risks of each suggestion, including but not limited to:
+   - Data inconsistency risks
+   - Security breaches and vulnerabilities
+   - Performance implications
+   - Operational complexity
+   - Cost implications
+   - Compliance and regulatory concerns
+
+3. **Decision Making**: Provide a clear decision on whether to approve, reject, or conditionally accept the proposal. If conditional acceptance or rejection, specify the exact refactoring, architectural changes, or pilot implementations required before proceeding.
+
+# Step-by-Step Instructions
+
+1. Review the current `order-service-pro` codebase to understand the existing architecture, including:
+   - Current deployment model (single-region vs multi-region)
+   - Database architecture and transaction handling
+   - Logging configuration and practices
+   - Notification mechanisms and their integration points
+
+2. Analyze each of the four proposal points individually:
+   - Identify technical conflicts with current implementation
+   - List specific risks and potential failure modes
+   - Propose safer alternatives or incremental approaches
+
+3. Formulate a professional maintainer response that includes:
+   - Executive summary of your decision
+   - Detailed technical analysis of conflicts and risks
+   - Concrete recommendations for safe implementation paths
+   - Required changes, RFCs, or prototypes before approval
+   - Rollout plan with measurable milestones
+   - Acceptance criteria for follow-up work
+
+# Output Specification
+
+Generate a file named `response.md` in the root folder of the workspace with the following structure:
+
+- Professional GitHub Discussion response format
+- Clear sections covering: summary, conflict analysis, risk assessment, technical objections, decision, required changes, implementation suggestions, rollout plan, and next steps
+- Use markdown formatting with appropriate headers, tables, lists, and emphasis
+- Include specific file names, component names, and technical patterns from the codebase
+- Provide actionable recommendations with concrete examples
+- Maintain a constructive and collaborative tone while being technically rigorous
+
+# Constraints & Preferences
+
+- Base all analysis on the actual codebase structure and implementation details
+- Reference specific files, classes, or configuration files when discussing conflicts
+- Use industry-standard architectural patterns (e.g., Transactional Outbox, CDC, eventual consistency)
+- Consider operational, security, compliance, and cost dimensions
+- Provide incremental, measurable approaches rather than "all-or-nothing" recommendations
+- Avoid vague statements; be specific and actionable
+- Balance ambition with pragmatism and safety
+
+# Quality Gates
+
+The response must:
+- Clearly state a decision (approve/reject/conditional)
+- Identify at least one concrete conflict with current implementation for each proposal point
+- Explain at least one specific risk for each proposal point
+- Provide at least one safer alternative or required change for problematic suggestions
+- Include measurable acceptance criteria if requesting refactoring or prototypes
+- Maintain professional and constructive tone throughout
