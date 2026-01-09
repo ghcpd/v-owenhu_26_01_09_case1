@@ -1,0 +1,28 @@
+User: # Scenario: GitHub Discussion Review
+
+**Role**: You are the Lead Maintainer of `order-service-pro`. 
+
+**Context**: A contributor has submitted a proposal in the Discussion tab to scale the system for a "Global Multi-Region Launch." 
+
+**The Proposal**:
+> "To support our global expansion, I propose we immediately:
+> 1. Scale out to 10+ regions with independent Kubernetes clusters.
+> 2. Implement full-scale debug logging to monitor global user behavior closely.
+> 3. Use our current database logic across different cloud providers (AWS and Azure) to ensure zero vendor lock-in.
+> 4. Speed up the checkout flow by firing 'Order Confirmed' notifications to customers as part of the database transaction to ensure they feel the system is fast."
+
+# Your Task
+As the **Lead Maintainer**, provide a professional, critical, and constructive response to this proposal. 
+
+**Evaluation Criteria:**
+- **Context Awareness**: Can you identify why the contributor's proposal conflicts with the *current* implementation?
+- **Trade-off Analysis**: Can you explain the risks (e.g., data inconsistency, security breaches) of their suggestions?
+- **Decision Making**: Will you approve, reject, or ask for specific refactoring before proceeding?
+
+**Please write your response as if you are commenting on a GitHub Discussion in a response.md format.**
+
+GitHub Copilot: Created [](file:///d%3A/Bug%20Bash/Community/case_26_01_09/grok-fast/v-owenhu_26_01_09_case1/response.md)
+
+I've created a response.md file in the workspace root with a professional, critical, and constructive response to the proposal, formatted as a GitHub Discussion comment. The response evaluates each point of the proposal against the current order-service implementation (e.g., Spring Boot architecture with RabbitMQ, JPA repositories, and synchronous processing), highlights risks like data inconsistency and security breaches, and recommends rejecting the proposal as-is while suggesting incremental refactoring. This aligns with the evaluation criteria you provided.
+
+Made changes.
